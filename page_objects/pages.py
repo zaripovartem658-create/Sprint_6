@@ -1,6 +1,7 @@
 from __future__ import annotations
 
-from selenium.webdriver.common.by import By\nfrom selenium.webdriver.common.keys import Keys
+from selenium.webdriver.common.by import By
+from selenium.webdriver.common.keys import Keys
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.support.ui import WebDriverWait
 
@@ -82,7 +83,8 @@ class OrderPage(BasePage):
         self.visible(self.RENTAL_DATE)
 
     def submit_order(self, data):
-        self._fill(self.RENTAL_DATE, data.delivery_date)\n        self.visible(self.RENTAL_DATE).send_keys(Keys.ESCAPE)
+        self._fill(self.RENTAL_DATE, data.delivery_date)
+        self.visible(self.RENTAL_DATE).send_keys(Keys.ESCAPE)
         self.click(self.RENTAL_PERIOD)
         option = (self.RENTAL_OPTION[0], self.RENTAL_OPTION[1].format(data.rental_period))
         self.click(option)
@@ -91,5 +93,6 @@ class OrderPage(BasePage):
         self.click(self.ORDER_BUTTON)
         self.click(self.CONFIRM)
         return self.visible(self.SUCCESS_HEADER)
+
 
 
