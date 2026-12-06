@@ -26,7 +26,7 @@ class BasePage:
 
 class MainPage(BasePage):
     FAQ_SECTION = (By.XPATH, "//*[contains(@class,'Home_FAQ')]")
-    FAQ_HEADING = (By.ID, "accordion__heading-{}")
+    FAQ_HEADING = (By.XPATH, "//div[@id='accordion__heading-{}']/parent::div")
     FAQ_PANEL = (By.ID, "accordion__panel-{}")
     HEADER_ORDER = (By.XPATH, "//div[contains(@class,'Header_Nav')]/button[normalize-space()='Заказать']")
     BOTTOM_ORDER = (By.XPATH, "//div[contains(@class,'Home_FinishButton')]//button[normalize-space()='Заказать']")
@@ -91,3 +91,4 @@ class OrderPage(BasePage):
         self.click(self.ORDER_BUTTON)
         self.click(self.CONFIRM)
         return self.visible(self.SUCCESS_HEADER)
+

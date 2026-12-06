@@ -5,8 +5,8 @@ from selenium.webdriver.firefox.options import Options
 from page_objects.pages import BASE_URL
 
 
-@pytest.fixture
-def driver():
+@pytest.fixture(scope="module")
+def _browser():
     options = Options()
     options.add_argument("-headless")
     browser = webdriver.Firefox(options=options)
@@ -14,3 +14,9 @@ def driver():
     browser.get(BASE_URL)
     yield browser
     browser.quit()
+
+
+@pytest.fixture
+def driver(_browser):
+    _browser.get(BASE_URL)
+    return _browser
