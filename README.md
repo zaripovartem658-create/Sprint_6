@@ -4,7 +4,7 @@
 
 ## Требования
 
-- Python 3.10 или новее
+- Python 3.10 
 - Mozilla Firefox
 - Java 8+ и Allure Report CLI 2.x для HTML-отчёта
 
